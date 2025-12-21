@@ -90,6 +90,36 @@ sabnzbd resume
 sabnzbd speed 50
 ```
 
+### Jellyseerr Commands
+
+```bash
+# View all pending requests
+jellyseerr requests
+
+# View all requests (approved, pending, etc.)
+jellyseerr requests --all
+
+# Filter by specific status
+jellyseerr requests --status approved
+jellyseerr requests --status pending
+
+# Get detailed information about a request
+jellyseerr info <request-id>
+jellyseerr info 42 --verbose
+
+# Approve requests
+jellyseerr approve <request-id>
+jellyseerr approve 42 43 44  # Bulk approve
+
+# Deny requests
+jellyseerr deny <request-id>
+jellyseerr deny 42 43 44  # Bulk deny
+
+# JSON output for scripting
+jellyseerr requests --json
+jellyseerr info 42 --json
+```
+
 ### General
 
 ```bash
@@ -133,6 +163,12 @@ sabnzbd:
   api_key: "your-api-key-here"  # Get from Sabnzbd Config > General > API Key
   username: ""               # Optional: only if authentication is enabled
   password: ""               # Optional: only if authentication is enabled
+  timeout: 30s
+
+jellyseerr:
+  host: "localhost"          # Your Jellyseerr server IP/hostname
+  port: 5055                 # Default Jellyseerr port
+  api_key: "your-api-key-here"  # Get from Jellyseerr Settings > General > API Key
   timeout: 30s
 
 # UI preferences

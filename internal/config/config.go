@@ -23,6 +23,10 @@ func LoadConfig() (*models.Config, error) {
 	viper.SetDefault("sabnzbd.username", "")
 	viper.SetDefault("sabnzbd.password", "")
 	viper.SetDefault("sabnzbd.timeout", 30*time.Second)
+	viper.SetDefault("jellyseerr.host", "localhost")
+	viper.SetDefault("jellyseerr.port", 5055)
+	viper.SetDefault("jellyseerr.api_key", "")
+	viper.SetDefault("jellyseerr.timeout", 30*time.Second)
 	viper.SetDefault("ui.colors", true)
 	viper.SetDefault("ui.max_results", 10)
 
