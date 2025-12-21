@@ -116,28 +116,32 @@ This will guide you through configuring your connections.
 
 ### Manual Configuration
 
-If you prefer manual setup, create a config file at `~/.config/soncli/config.yaml`:
+If you prefer manual setup or need to configure for AI agents, create a config file at `~/.config/sonarr-sabnzbd-cli/config.yaml`:
+
+**IMPORTANT:** The config directory is `~/.config/sonarr-sabnzbd-cli/` (not `soncli`)
 
 ```yaml
 sonarr:
   host: "localhost"          # Your Sonarr server IP/hostname
   port: 8989                 # Default Sonarr port
-  apikey: "your-api-key-here"  # Get from Sonarr Settings > General > API Key
-  timeout: 30
+  api_key: "your-api-key-here"  # Get from Sonarr Settings > General > API Key
+  timeout: 30s
 
 sabnzbd:
   host: "localhost"          # Your Sabnzbd server IP/hostname
   port: 8080                 # Default Sabnzbd port
-  apikey: "your-api-key-here"  # Get from Sabnzbd Config > General > API Key
+  api_key: "your-api-key-here"  # Get from Sabnzbd Config > General > API Key
   username: ""               # Optional: only if authentication is enabled
   password: ""               # Optional: only if authentication is enabled
-  timeout: 30
+  timeout: 30s
 
 # UI preferences
 ui:
   colors: true               # Enable colored output
   max_results: 10            # Maximum search results to show
 ```
+
+**Note for AI Agents:** The field name is `api_key` (with underscore), not `apikey`. The timeout value requires a unit suffix (e.g., `30s`).
 
 ## ASCII Art
 
