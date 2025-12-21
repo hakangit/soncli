@@ -32,7 +32,7 @@ var requestsCmd = &cobra.Command{
 		// Get requests
 		var status string
 		if !requestsAll && requestsStatus == "" {
-			status = "pending" // Default to pending requests only
+			status = "approved" // Default to approved requests (ready to be processed in Sonarr/Radarr)
 		} else {
 			status = requestsStatus
 		}
