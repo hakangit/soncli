@@ -81,13 +81,13 @@ type JellyseerrMediaInfo struct {
 
 // JellyseerrCreateRequest represents a request to create a new media request
 type JellyseerrCreateRequest struct {
-	MediaID   int    `json:"mediaId"`
-	MediaType string `json:"mediaType"` // "movie" or "tv"
-	Is4k      bool   `json:"is4k,omitempty"`
-	ServerID  int    `json:"serverId,omitempty"`
-	ProfileID int    `json:"profileId,omitempty"`
-	RootFolder string `json:"rootFolder,omitempty"`
-	Seasons   []int  `json:"seasons,omitempty"` // For TV shows
+	MediaID    int         `json:"mediaId"`
+	MediaType  string      `json:"mediaType"` // "movie" or "tv"
+	Is4k       bool        `json:"is4k,omitempty"`
+	ServerID   int         `json:"serverId,omitempty"`
+	ProfileID  int         `json:"profileId,omitempty"`
+	RootFolder string      `json:"rootFolder,omitempty"`
+	Seasons    interface{} `json:"seasons,omitempty"` // For TV shows: string "all" or []int for specific seasons
 }
 
 // GetStatusString returns a human-readable status string

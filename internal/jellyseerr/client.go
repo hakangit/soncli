@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 
 	"sonarr-sabnzbd-cli/internal/models"
 )
@@ -161,7 +162,10 @@ func (c *Client) CreateRequest(createReq models.JellyseerrCreateRequest) (*model
 
 // SearchMedia searches for movies and TV shows
 func (c *Client) SearchMedia(query string, page int) ([]models.JellyseerrSearchResult, error) {
-	endpoint := fmt.Sprintf("/api/v1/search?query=%s&page=%d", query, page)
+	// Use PathEscape instead of QueryEscape because the API requires
+	// percent-encoding (%20) instead of plus signs (+) for spaces
+	endpoint := fmt.Sprintf("/api/v1/search?query=%s&page=%d",
+		url.PathEscape(query), page)
 
 	data, err := c.makeRequest("GET", endpoint, nil)
 	if err != nil {
