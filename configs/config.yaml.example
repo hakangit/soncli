@@ -15,6 +15,12 @@ sabnzbd:
   password: ""               # Optional: only if authentication is enabled
   timeout: "30s"
 
+jellyseerr:
+  host: "localhost"          # Your Jellyseerr server IP/hostname
+  port: 5055                 # Default Jellyseerr port
+  api_key: "your-jellyseerr-api-key-here"  # Get from Jellyseerr Settings > General > API Key
+  timeout: "30s"
+
 # UI preferences
 ui:
   colors: true               # Enable colored output

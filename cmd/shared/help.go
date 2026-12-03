@@ -44,27 +44,47 @@ sonarr-sabnzbd-cli sonarr series
 
 ## Configuration
 
-The tool automatically creates a config file at ` + "`" + `~/.config/sonarr-sabnzbd-cli/config.yaml` + "`" + `:
+The tool reads ` + "`" + `~/.config/sonarr-sabnzbd-cli/config.yaml` + "`" + ` (and also checks ` + "`" + `./config.yaml` + "`" + `):
 
 ` + "```" + `yaml
 sonarr:
-  host: "10.84.30.100"
+  host: "localhost"
   port: 8989
   api_key: "your-sonarr-api-key"
   timeout: "30s"
 
 sabnzbd:
-  host: "10.84.30.100"
-  port: 8081
+  host: "localhost"
+  port: 8080
   api_key: "your-sabnzbd-api-key"
   username: ""
   password: ""
+  timeout: "30s"
+
+jellyseerr:
+  host: "localhost"
+  port: 5055
+  api_key: "your-jellyseerr-api-key"
   timeout: "30s"
 
 ui:
   colors: true
   max_results: 10
 ` + "```" + `
+
+### Non-Interactive / AI Agent Setup
+
+Configure without interactive prompts using flags:
+
+` + "```" + `bash
+soncli setup \
+  --sonarr-host localhost --sonarr-port 8989 --sonarr-api-key "your-sonarr-key" \
+  --sabnzbd-host localhost --sabnzbd-port 8080 --sabnzbd-api-key "your-sabnzbd-key" \
+  --jellyseerr-host localhost --jellyseerr-port 5055 --jellyseerr-api-key "your-jellyseerr-key" \
+  --no-test
+` + "```" + `
+
+Or override any setting with ` + "`" + `SONARR_CLI_*` + "`" + ` environment variables (replace dots with underscores, e.g. ` + "`" + `SONARR_CLI_SONARR_API_KEY` + "`" + `, ` + "`" + `SONARR_CLI_SABNZBD_API_KEY` + "`" + `, ` + "`" + `SONARR_CLI_JELLYSEERR_API_KEY` + "`" + `).
 
 ## Commands
 
