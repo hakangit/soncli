@@ -16,7 +16,29 @@ A command-line interface for managing Sonarr (TV shows) and Sabnzbd (downloads).
 
 ## Installation
 
-### Quick Setup
+### Pre-built Binaries
+
+Download the latest release for your OS and CPU architecture from the [GitHub Releases](https://github.com/hakangit/soncli/releases/latest) page:
+
+| OS | Architecture | Archive |
+|---|---|---|
+| macOS (Apple Silicon) | `arm64` | `soncli-vX.Y.Z-darwin-arm64.tar.gz` |
+| macOS (Intel) | `amd64` | `soncli-vX.Y.Z-darwin-amd64.tar.gz` |
+| Linux (x86_64) | `amd64` | `soncli-vX.Y.Z-linux-amd64.tar.gz` |
+| Linux (ARM64) | `arm64` | `soncli-vX.Y.Z-linux-arm64.tar.gz` |
+| Linux (ARMv7) | `arm` | `soncli-vX.Y.Z-linux-arm.tar.gz` |
+| Windows (x86_64) | `amd64` | `soncli-vX.Y.Z-windows-amd64.zip` |
+| Windows (ARM64) | `arm64` | `soncli-vX.Y.Z-windows-arm64.zip` |
+
+Every release also includes a `checksums.txt` file with SHA-256 checksums.
+
+```bash
+# Example (Linux amd64)
+tar xzf soncli-vX.Y.Z-linux-amd64.tar.gz
+sudo mv soncli /usr/local/bin/
+```
+
+### Build from Source
 
 1. Clone and build:
 ```bash
