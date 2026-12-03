@@ -201,6 +201,26 @@ ui:
 
 **Note for AI Agents:** The field name is `api_key` (with underscore), not `apikey`. The timeout value requires a unit suffix (e.g., `30s`).
 
+### Non-Interactive Setup and Environment Variables
+
+AI agents and scripts can configure `soncli` without interactive prompts:
+
+```bash
+# Configure via flags (only passed flags are updated; existing services are preserved)
+soncli setup \
+  --sonarr-host localhost --sonarr-port 8989 --sonarr-api-key "your-sonarr-key" \
+  --sabnzbd-host localhost --sabnzbd-port 8080 --sabnzbd-api-key "your-sabnzbd-key" \
+  --jellyseerr-host localhost --jellyseerr-port 5055 --jellyseerr-api-key "your-jellyseerr-key" \
+  --no-test
+```
+
+Any config key can also be overridden with `SONARR_CLI_*` environment variables (dots replaced with underscores), for example:
+- `SONARR_CLI_SONARR_HOST`, `SONARR_CLI_SONARR_PORT`, `SONARR_CLI_SONARR_API_KEY`
+- `SONARR_CLI_SABNZBD_HOST`, `SONARR_CLI_SABNZBD_PORT`, `SONARR_CLI_SABNZBD_API_KEY`
+- `SONARR_CLI_JELLYSEERR_HOST`, `SONARR_CLI_JELLYSEERR_PORT`, `SONARR_CLI_JELLYSEERR_API_KEY`
+
+Run `soncli --help` or `soncli setup --help` to view the full configuration reference from the CLI.
+
 ## ASCII Art
 
 Display 8x8 colored ASCII art posters:
